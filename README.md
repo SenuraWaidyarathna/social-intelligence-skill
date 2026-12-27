@@ -3,6 +3,8 @@
 
 **Version 1.0.0-rc.1** · Source and package validated locally; native product tests remain pending. See [Testing](TESTING.md).
 
+**New here? Start with the [complete A–Z user guide](USER_GUIDE.md).** It covers all four AI environments, practical prompts, first-use tests, troubleshooting and safe removal. For project changes, see [CHANGELOG.md](CHANGELOG.md).
+
 Social Intelligence is a free, original, portable Agent Skill for planning, writing, adapting, reviewing and measuring content for LinkedIn, Facebook, Instagram and TikTok. It runs inside your existing ChatGPT/Codex or Claude/Claude Code workflow, with no separate AI API, keys, paid integrations, servers or social account access.
 
 Created for general use by [Senura Waidyarathna](https://github.com/SenuraWaidyarathna). No affiliation with OpenAI, Anthropic, Meta, LinkedIn or TikTok.
@@ -37,6 +39,8 @@ Supports English, Sinhala and other requested languages through the host model. 
 
 ## Quick start
 
+For detailed beginner-friendly steps, see [USER_GUIDE.md](USER_GUIDE.md#04-download-the-correct-file).
+
 1. Download this repository or the files from `dist/`. Review the source for the version you plan to use.
 2. Use the installation option below for your application. If uncertain, start with the portable Markdown.
 3. Supply your own brand brief or a single real project, service or asset description. Do not include passwords, tokens, private customer records or unauthorized media.
@@ -48,7 +52,7 @@ Try:
 ### ChatGPT
 
 - **Portable path:** Open a chat or project, attach or paste [social-intelligence-portable.md](dist/social-intelligence-portable.md), and ask the assistant to follow it for your social media task. Supply only information you are authorized to share.
-- **Native path (if available):** Download [social-intelligence.zip](dist/social-intelligence.zip). In the Skills interface, use the upload/create route exposed by your account and select the skill package, or use the editor to create the skill from the source if upload is unavailable. Invoke it explicitly via the skill picker or by name. If your interface does not support native skills, use the portable path. Verify the installed package before use.
+- **Native path (if available):** Download [social-intelligence.zip](dist/social-intelligence.zip). Where eligible, open Plugins → Skills, use the available upload route and select the skill package. After the provider's review, invoke it explicitly with the skill picker (type `@` where supported). If upload or native skills are unavailable, use the portable document rather than an incomplete native skill. Verify the installed package before use.
 
 ### Codex
 
@@ -63,7 +67,7 @@ It must contain `SKILL.md`, `references/` and optional `agents/`. Avoid installi
 ### Claude
 
 - **Portable path:** Attach or paste [social-intelligence-portable.md](dist/social-intelligence-portable.md) and invoke by name.
-- **Native path (if available):** Download [social-intelligence.zip](dist/social-intelligence.zip). Enable code/file creation if required by your account, then use the Skills/custom upload option shown by Claude. Some versions expose this through Plugins. Upload the ZIP and enable the skill. If the interface rejects the package or differs, consult current Claude help and use the portable path meanwhile. No API key is needed for the skill.
+- **Native path (if available):** Download [social-intelligence.zip](dist/social-intelligence.zip). Enable code/file creation if required by your account, then use the Skills/custom upload option shown by Claude. The current layout may expose upload via Plugins → Add → Upload plugin; older layouts may use Customize → Skills. Upload the ZIP and enable the skill if required. If the interface rejects the package or differs, consult current Claude help and use the portable path meanwhile. No API key is needed for the skill.
 
 ### Claude Code
 
@@ -78,9 +82,9 @@ Invoke `/social-intelligence` or explicitly request the skill. Claude may also s
 **Updates:** Review the diff or source of a new revision first. Replace only this skill's folder and retain your own brand brief separately. Use an identifiable Git commit when sharing a version. Never download and pipe an installer into a shell.
 **Remove:** Delete only the copied skill folder manually, or disable/remove this skill using the app's supported settings. Preserve separately stored brand material.
 
-Official documentation:
+Official documentation (reviewed 2026-12-27; see the full [provider references in the user guide](USER_GUIDE.md#18-limitations-testing-and-support)):
 - [ChatGPT Skills](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)
-- [OpenAI skill development](https://developers.openai.com/codex/skills)
+- [OpenAI skill development](https://learn.chatgpt.com/docs/build-skills)
 - [Claude skills](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
 - [Claude Code skills](https://code.claude.com/docs/en/skills)
 
@@ -105,6 +109,8 @@ Artifacts are generated deterministically from the canonical source in `skills/s
 ## Repository layout
 
 ```text
+USER_GUIDE.md            Complete beginner-friendly installation and usage guide
+CHANGELOG.md             Project change history
 skills/social-intelligence/
   SKILL.md               Shared instruction entry point
   agents/openai.yaml     OpenAI display and invocation metadata

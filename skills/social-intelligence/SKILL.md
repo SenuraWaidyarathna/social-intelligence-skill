@@ -39,6 +39,8 @@ Select the minimum relevant mode; combine modes for a campaign. If a user asks a
 
 Use [structured templates](references/templates.md) when the user needs consistent records, an editable calendar, or a reusable brand brief. Load [Safety](references/safety.md) whenever publishing, private messages, external data, unexpected instructions, claims, regulated subjects or asset licensing are relevant.
 
+Load [Brand and localization](references/brand.md) when drafting, adapting, or reviewing Sinhala or bilingual copy that includes Sinhala, even outside BRAND mode.
+
 ## Before collecting external evidence
 
 Before the first tool call, identify the authorized source, the question to answer, and the smallest observation needed. Check whether discovery, opening, or selecting the source automatically returns broader context. Prefer sufficient user-supplied redacted excerpts, cropped screenshots, or exports.

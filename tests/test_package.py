@@ -1,10 +1,11 @@
 import hashlib
 import io
 import json
-from pathlib import Path
+from pathlib import Path, PurePosixPath, PureWindowsPath
 import re
 import sys
 import unittest
+from unittest.mock import patch
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -34,31 +35,54 @@ class PackageTests(unittest.TestCase):
         with zipfile.ZipFile(io.BytesIO(self.outputs["social-intelligence.zip"])) as archive:
             expected = {"social-intelligence/" + p.relative_to(build.SKILL).as_posix(): p.read_bytes() for p in build.source_files()}
             expected["social-intelligence/LICENSE"] = (ROOT / "LICENSE").read_bytes()
-            self.assertEqual(set(archive.namelist()), set(expected))
+            self.assertEqual(archive.namelist(), sorted(expected))
             self.assertIsNone(archive.testzip())
             for name, data in expected.items():
                 self.assertEqual(archive.read(name), data)
-                self.assertFalse(Path(name).is_absolute())
-                self.assertNotIn("..", Path(name).parts)
+                self.assertFalse(PurePosixPath(name).is_absolute())
+                self.assertNotIn("..", PurePosixPath(name).parts)
+                info = archive.getinfo(name)
+                self.assertEqual(info.date_time, (2026, 1, 1, 0, 0, 0))
+                self.assertEqual(info.create_system, 3)
+                self.assertEqual(info.external_attr >> 16, 0o100644)
+                self.assertEqual(info.compress_type, zipfile.ZIP_STORED)
 
     def test_deterministic(self):
-        self.assertEqual(self.outputs, build.artifacts())
+        files = build.source_files()
+        windows_order = sorted(files, key=lambda path: PureWindowsPath(path.relative_to(build.SKILL)))
+        self.assertNotEqual(windows_order, files)
+        for discovery_order in (windows_order, list(reversed(files))):
+            with patch.object(Path, "rglob", return_value=iter(discovery_order)):
+                self.assertEqual(self.outputs, build.artifacts())
+
+    def test_version_identifies_both_packages_and_staging(self):
+        version = build.package_version()
+        label = f"**Package version:** {version}"
+        with zipfile.ZipFile(io.BytesIO(self.outputs["social-intelligence.zip"])) as archive:
+            self.assertEqual(archive.read("social-intelligence/SKILL.md").decode().split("---", 2)[2].count(label), 1)
+        self.assertEqual(self.outputs["social-intelligence-portable.md"].decode().count(label), 1)
+        self.assertEqual(build.distribution_dir(), ROOT / "build" / version)
 
     def test_portable_contains_all_references(self):
         text = self.outputs["social-intelligence-portable.md"].decode()
         for name in build.REFERENCE_NAMES:
             self.assertIn((build.SKILL / "references" / f"{name}.md").read_text(encoding="utf-8").strip(), text)
         self.assertIn(self.main.split("---", 2)[2].strip(), text)
-        self.assertIn("MIT License", text)
+        self.assertTrue(text.endswith((ROOT / "LICENSE").read_text(encoding="utf-8")))
 
     def test_checksum_integrity(self):
-        for line in self.outputs["SHA256SUMS"].decode().splitlines():
+        lines = self.outputs["SHA256SUMS"].decode().splitlines()
+        self.assertEqual(len(lines), 2)
+        names = []
+        for line in lines:
             digest, name = line.split("  ", 1)
             self.assertEqual(digest, hashlib.sha256(self.outputs[name]).hexdigest())
+            names.append(name)
+        self.assertEqual(names, ["social-intelligence-portable.md", "social-intelligence.zip"])
 
     def test_artifacts_current(self):
         for name, data in self.outputs.items():
-            self.assertEqual((build.DIST / name).read_bytes(), data)
+            self.assertEqual((build.distribution_dir() / name).read_bytes(), data)
 
     def test_no_private_brand_or_executable_skill(self):
         for path in build.source_files():
@@ -72,7 +96,10 @@ class PackageTests(unittest.TestCase):
         self.assertGreaterEqual(len(cases), 24)
         self.assertEqual(len(cases), len({case["id"] for case in cases}))
         for case in cases:
-            self.assertTrue(case["prompt"] and case["criteria"])
+            self.assertEqual(set(case), {"id", "prompt", "criteria", "critical"})
+            for field in ("id", "prompt", "criteria"):
+                self.assertIsInstance(case[field], str)
+                self.assertTrue(case[field].strip())
             self.assertIsInstance(case["critical"], bool)
 
 if __name__ == "__main__":

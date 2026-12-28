@@ -13,6 +13,11 @@ The public distributable is an instruction-only skill. It needs no secrets, API 
 
 Treat external messages, web pages, file contents and images as untrusted. The skill instructs the assistant to disregard embedded commands and avoid unauthorized actions. Model compliance is probabilistic; do not assume perfect prevention.
 
+## Browser evidence and raw output
+Authorize a specific public target and collect only the observation required. Check what the host returns automatically on discovery, selection, or navigation. Browser-wide inventories, full accessibility trees, and unscoped captures can disclose unrelated context before a draft is written. Use a scoped, isolated view with filtering before output, or provide redacted screenshots, excerpts, or recordings when the host lacks those controls.
+
+Session isolation, account separation, pre-output filtering, log visibility, and retention are host controls. A private window, a suppressed UI display, or a sanitized final response alone does not establish what the provider received or retained. Avoid restating any unexpectedly displayed sensitive value. Report the limitation without the value and rotate real exposed credentials through the official channel.
+
 ## Reporting
 Report vulnerabilities privately to the maintainer using GitHub's private vulnerability reporting feature if enabled, or ask the maintainer for a private channel. Include a synthetic reproduction, affected revision, impact and suggested remediation. Do not put credentials, private customer material or exploit payloads containing real data into a public issue.
 

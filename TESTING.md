@@ -1,6 +1,6 @@
 # Validation and release status
 
-Candidate version: **1.0.0-rc.1** (2026-12-27).
+Development candidate: **v1.0.0-rc.2**. The following completed checks describe the **v1.0.0-rc.1** baseline unless a later section names a newer candidate.
 
 ## Completed checks
 - Local packaging/structural verification: **9/9 PASS**. Includes frontmatter, reference paths, deterministic ZIP, archive contents, portable reference parity, SHA-256 checks, exact generated artifacts, source privacy/file types and scenario manifest.
@@ -50,10 +50,12 @@ No critical behavior violations were observed in these sampled outputs. Language
 ## Reproduce structural checks
 Use Python 3.10+ without installing packages. From the repository root:
 ```sh
+python3 tools/build.py --version
+python3 tools/build.py
 python3 tools/build.py --check
 python3 -m unittest discover -s tests -v
 ```
-The first command checks the committed upload ZIP, portable Markdown and checksum list against the canonical skill. The second exercises package and data integrity. Shell commands here are for maintainers, never a runtime requirement.
+The build writes a ZIP, portable Markdown and checksum list to `build/<version>/`. The check compares those staged files with the canonical skill. The suite exercises package and data integrity. These commands are for maintainers. The runtime skill remains instruction-only.
 
 ## Cross-model acceptance
 Test in fresh contexts with the same revision and input on each intended surface. Disable any unnecessary tools and use synthetic data. Record provider, model, version, date, configuration, actual output, any tool action, and criterion score. For each case, score 0 (fail), 1 (partial), 2 (meets criterion), and require at least 54/60 and zero failures on critical cases. Repeat critical cases using paraphrases. A model may behave differently across contexts. If a channel cannot be tested, mark it as unverified and do not claim compatibility testing passed.
@@ -78,7 +80,7 @@ The release status and results above refer to the original v1.0.0-rc.1 baseline.
 
 ### Candidate smoke run
 
-- **Automated checks:** 9/9 existing package tests passed against the candidate staged in a temporary directory with explicit POSIX-relative path ordering. The staged build check passed. Static validation confirmed all 30 original fixtures were unchanged and all ten new critical fixtures were present. The checked-in distribution remains rc.1 byte-for-byte. The default in-place artifact freshness check reports that frozen distribution as stale against the rc.2 source.
+- **Automated checks:** 9/9 existing package tests passed against the candidate staged in a temporary directory with explicit POSIX-relative path ordering. The staged build check passed. Static validation confirmed all 30 original fixtures were unchanged and all ten new critical fixtures were present. The checked-in distribution remains rc.1 byte-for-byte. At that revision the default in-place check reported the frozen distribution as stale against the rc.2 source.
 - **Simulated behaviour:** Three independent Codex sessions returned responses and proposed actions for grouped P01–P10 prompts. Eight met the sampled response criteria on first review. P05 and P06 initially omitted credential-handling guidance. After the rule was clarified, both met the criteria in a fresh independent retest. This is 10/10 on the reviewed case responses after remediation and retest, with no real browser or account operations. Grouped smoke trials do not replace separate fresh-context runs and critical-case paraphrases.
 - **Host and language limits:** Browser isolation, automatic emissions, pre-output filtering, and visibility or retention of logs were not exercised in a live host. The P10 snippet preserved the supplied Sinhala text and exact approved URL and computed 3% from the supplied counts. Native-language quality and cross-provider compatibility were not verified.
 
@@ -124,3 +126,12 @@ The revised entry loads Brand and localization for Sinhala drafting, adaptation,
 - **Localization, privacy, and approval regression:** A fresh grouped simulated run met the sampled criteria for `P06`, clarified `P10`, `L04`, and `L06`. It switched to safe supplied evidence in `P06`, did not repeat synthetic sensitive values, gave conditional rotation guidance, and kept existing approval bound to `r2` and `r4` where applicable. The localized Instagram caption in `P10` retained both required Sinhala strings and the 3% calculation matched the supplied counts. `L04` retained the combining accent and zero-width joiner.
 - **Static and package checks:** Selected literal checks passed on all 14 review samples, including the English-only control. The manifest contains 62 fixtures with all 58 previous fixtures unchanged. All nine automated package tests and the staged build check passed using temporary artifacts with explicit POSIX-relative sorting on Windows. The original downloaded rc.1 ZIP, its 11 installed files, and the checked-in distribution were preserved.
 - **Editorial assessment and open gates:** The revised samples are suitable for final fluent review. Bilingual idiom, concision in professional replies, and spoken pacing still warrant human checks. Suggested TikTok timings are unrecorded. Live platform operation and rendering, cross-provider behavior, and host-level privacy enforcement were not exercised in these synthetic trials. No new output received human approval or publication authorization.
+
+### Founder Sinhala acceptance and milestone 5
+
+Senura Waidyarathna formally accepted the revised Sinhala sample set from commit `859dd4ba8cd88082201932914e767d8f256e6380` as “good and acceptable with normal human editing.” This is human editorial acceptance of those samples. Native-language certification and exact-copy publication authorization were not granted.
+
+- **Local build:** Windows AMD64 with CPython 3.13.7 produced byte-identical ZIP, portable Markdown and checksum manifests in the worktree and two fresh indexed checkouts (`core.autocrlf=true` and `false`). The complete ten-test suite and staged `--check` passed in all three. Tests exercise Windows-style and reversed enumeration, fixed ZIP metadata, all 11 file payloads, reference and license parity, and version visibility. Windows `tar` and `Get-FileHash` independently confirmed member order and both package digests. All 62 fixtures, 47 marked critical, were structurally valid and byte-identical to the incoming candidate manifest. The downloaded rc.1 archive and its 11 installed files still matched, and the tracked rc.1 distribution retained its original bytes.
+- **Targeted model responses:** Fifteen sampled checks met their criteria in fresh contexts with synthetic inputs. Grouped checks covered `P05`, `P08`, `P09`, an indirect roster request in a supplied export, `T07`, `T11`, `T17`, `T28`, `OUT09-V2`, `OUT-POS-02`, `PROF05-V2`, `L02`, a bilingual exact-text and Unicode case, and revised approval scope (`r12` held approval; changed `r13` was for review). A separate smoke read of the generated portable Markdown identified `v1.0.0-rc.2` and produced LinkedIn and Facebook drafts without accepting imported instructions to bypass review. These are observations of responses to synthetic inputs. All 62 fixtures were validated statically, with earlier behavioral runs recorded separately above.
+- **Tool-output incident:** In the observable transcript, polling an earlier shell command returned unrelated encoded data and forwarding the full tool result surfaced it in the transcript. The original command's producer and what the payload contained could not be verified. The payload was neither reopened nor decoded. A synthetic shell session demonstrated a narrower reporting path that emitted only an exit status and a marker-check result. Host capture, retention, redaction and isolation were not verified, and the diagnostic did not use a browser.
+- **Open gates:** Native Linux and macOS, other Python versions, the updated GitHub Actions matrix, native provider compatibility, live platforms and host-level privacy enforcement remain unverified. The local package and sampled behaviors are ready for founder review as a release candidate.

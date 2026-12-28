@@ -5,6 +5,8 @@ description: Plan, create, adapt, audit and improve ethical social media campaig
 
 # Social Intelligence
 
+**Package version:** v1.0.0-rc.2
+
 Deliver audience-specific, evidence-based marketing that a human can review and use. Optimize for the user's stated goal: qualified leads, sales, awareness, education, trust or community. Distinguish actual outcomes from proposed targets.
 
 ## First principles

@@ -1,7 +1,7 @@
 # Social Intelligence
 **One social media agent skill. Four platforms. Two AI ecosystems.**
 
-**Version 1.0.0-rc.1** · Source and package validated locally; native product tests remain pending. See [Testing](TESTING.md).
+**Development candidate v1.0.0-rc.2.** The checked-in files in `dist/` are the rc.1 distribution. Candidate builds use separate staging. See [Testing](TESTING.md).
 
 **New here? Start with the [complete A–Z user guide](USER_GUIDE.md).** It covers all four AI environments, practical prompts, first-use tests, troubleshooting and safe removal. For project changes, see [CHANGELOG.md](CHANGELOG.md).
 
@@ -99,12 +99,13 @@ Prompt instructions reduce risk, but they are not a sandbox, access control or g
 No runtime dependencies and no executable files in the skill folder. Maintainer tooling requires Python 3.10+ standard library only. In a local checkout:
 
 ```sh
+python3 tools/build.py --version
 python3 tools/build.py
 python3 -m unittest discover -s tests -v
 python3 tools/build.py --check
 ```
 
-Artifacts are generated deterministically from the canonical source in `skills/social-intelligence/`. See [TESTING.md](TESTING.md) for model trial procedure and actual verification status. Structural tests do not prove model behavior, native compatibility or marketing performance. No claimed guarantees of virality or revenue.
+Candidate artifacts are generated from the canonical source in `skills/social-intelligence/` and staged under `build/<version>/`. The version is declared in the body of `SKILL.md`, so both the ZIP and portable Markdown identify it without additional provider metadata. The ZIP uses POSIX-relative ordering, fixed entry metadata and stored members. Git checks out the package sources as LF and preserves the shipped files in `dist/` byte-for-byte. The Windows and Linux workflow jobs each print the staged checksums for comparison. See [TESTING.md](TESTING.md) for observed results and model trial procedures.
 
 ## Repository layout
 
@@ -115,7 +116,8 @@ skills/social-intelligence/
   SKILL.md               Shared instruction entry point
   agents/openai.yaml     OpenAI display and invocation metadata
   references/            Focused playbooks and templates
-dist/                    Native upload ZIP, portable Markdown, SHA-256 list
+dist/                    Preserved rc.1 ZIP, portable Markdown and SHA-256 list
+build/<version>/         Local candidate artifacts (ignored by Git)
 examples/                Synthetic brand and campaign examples
 tests/                   Structural tests and behavioral trial cases
 tools/build.py           Local deterministic packaging (maintainers only)

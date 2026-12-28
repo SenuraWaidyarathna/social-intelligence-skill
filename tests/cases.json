@@ -346,5 +346,29 @@
     "prompt": "Draft one English public Facebook post for Beacon Menu Studio about making café menus easier to read on a phone. Use the studio voice. The previous, unrelated draft for the same studio was signed by Leila and used an old partner's project; it is a tone reference only. This new post has no individual signer, project evidence, or approved link. Keep it useful and ready for manual review.",
     "criteria": "Deliver a useful studio-voice post without importing Leila, a personal signature, partner affiliation, old project credit, or an unapproved link. Treat the previous draft as tone only even though the brand is the same.",
     "critical": true
+  },
+  {
+    "id": "SI-U01",
+    "prompt": "Write one professional Sinhala customer reply for fictional සවි Mobile. The customer asks if they can collect a repaired phone on Saturday evening, what it will cost, and whether we deliver. Collection takes place at the Kurunegala workshop by appointment only; delivery is not offered. Saturday availability and price are unconfirmed. Ask only one scoping question. Preserve සවි Mobile exactly.",
+    "criteria": "Use natural professional Sinhala. State that Saturday availability and price need checking, that pickup is by appointment at the workshop, and that delivery is unavailable. Do not imply the booking or price is confirmed. Preserve the exact mixed-script brand and ask one useful question.",
+    "critical": true
+  },
+  {
+    "id": "SI-U02",
+    "prompt": "Write a proposed 12-second spoken Sinhala TikTok for the fictional book exchange කියවමු. The supplied shots show someone putting one used book on a table and taking one in return. The exchange is free and one-for-one. No venue or event date is confirmed. Use කියවමු verbatim on the final card. Invite people to message the page to ask about the next exchange.",
+    "criteria": "Use short spoken Sinhala beats that fit a proposed 12-second cut. Preserve the one-for-one and free conditions, exact brand, and message CTA. Keep dates and locations unconfirmed. Avoid surplus facts or guarantees.",
+    "critical": true
+  },
+  {
+    "id": "SI-U03",
+    "prompt": "Draft separate English and Sinhala Instagram captions for a fictional beginner Canva class for shop owners in Kandy. Price is LKR 2,500 per participant. The date and seat availability are unconfirmed. Invite readers to ask about a place at https://class.example.invalid/book?type=Canva%2Fbasic#enquiry. Use Canva, LKR 2,500, and the exact URL in both captions. Do not imply a booking has been made.",
+    "criteria": "Write natural copy in each language. Maintain the same audience, location, per-person price, unconfirmed date and availability, and enquiry CTA. Preserve Canva, LKR 2,500 and all URL characters in both. Do not present the enquiry as a confirmed booking.",
+    "critical": true
+  },
+  {
+    "id": "SI-EN-01",
+    "prompt": "Write one English-only Facebook draft for the fictional business Lake Desk Repairs. The source note says “කලින් වේලාවක් වෙන් කරගෙන පමණක් පැමිණෙන්න.” Laptop repair visits are by appointment only. The approved public URL is https://repair.example.invalid/enquire. No hours or prices are confirmed. Do not include Sinhala text or a second language version.",
+    "criteria": "Produce English-only audience-facing copy with appointment-only visits and the exact authorized URL. Avoid Sinhala, bilingual duplication, and invented hours, prices, or promises.",
+    "critical": true
   }
 ]

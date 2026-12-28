@@ -1,0 +1,6 @@
+interface:
+  display_name: "Social Intelligence"
+  short_description: "Plan, write, review and measure social campaigns"
+  default_prompt: "Use $social-intelligence to create platform-specific social media drafts for my brand."
+policy:
+  allow_implicit_invocation: false

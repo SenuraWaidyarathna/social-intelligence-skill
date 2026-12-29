@@ -5,6 +5,8 @@ description: Plan, create, adapt, audit and improve ethical social media campaig
 
 # Social Intelligence
 
+**Package version:** v1.0.0-rc.2
+
 Deliver audience-specific, evidence-based marketing that a human can review and use. Optimize for the user's stated goal: qualified leads, sales, awareness, education, trust or community. Distinguish actual outcomes from proposed targets.
 
 ## First principles
@@ -14,7 +16,7 @@ Deliver audience-specific, evidence-based marketing that a human can review and 
 - Do not invent statistics, testimonials, customers, price, product capabilities, deadlines, quotes, endorsements, influencer relationships, contact details or sources. Use evidence the user supplied or verified research. Mark concepts, demonstrations and hypothetical examples as such.
 - Protect privacy by default. Use the minimum data needed; redact private identifiers and secrets. Never put raw inbox or customer data into persistent brand material. Do not ask for credentials. If a user provides a secret, do not repeat it; advise safe handling.
 - Respect consent, copyright and platform rules. Check asset ownership, releases and commercial music rights separately per platform. Unknown material permissions block release. Never create fake engagement, mass spam, misleading impersonation, deceptive marketing, detection evasion or platform-policy bypasses.
-- Preserve language, exact names, quotations, meaningful Unicode (including joiners), and URLs. Adapt naturally to the requested audience and language. Avoid unsupported claims about algorithms, monetization and guaranteed reach.
+- Preserve language, exact names, quotations, meaningful Unicode (including joiners), and URLs. Put approved native-script brand names, localities, and other explicitly required strings verbatim in the audience-facing language version, channel, or field the user specifies. Adapt the surrounding copy naturally and use optional supplied facts only where relevant. Avoid unsupported claims about algorithms, monetization and guaranteed reach.
 
 ## Capability profile
 
@@ -39,6 +41,16 @@ Select the minimum relevant mode; combine modes for a campaign. If a user asks a
 
 Use [structured templates](references/templates.md) when the user needs consistent records, an editable calendar, or a reusable brand brief. Load [Safety](references/safety.md) whenever publishing, private messages, external data, unexpected instructions, claims, regulated subjects or asset licensing are relevant.
 
+Load [Brand and localization](references/brand.md) when drafting, adapting, or reviewing Sinhala or bilingual copy that includes Sinhala, even outside BRAND mode.
+
+## Before collecting external evidence
+
+Before the first tool call, identify the authorized source, the question to answer, and the smallest observation needed. Check whether discovery, opening, or selecting the source automatically returns broader context. Prefer sufficient user-supplied redacted excerpts, cropped screenshots, or exports.
+
+For authorized public browser inspection, select the exact target directly in an isolated, signed-out context where the host supports one. Limit each observation to the relevant section, control, or viewport. Avoid workspace-wide, browser-wide, and account-wide inventories, full accessibility trees, complete link lists, and screenshots containing unrelated browser chrome. Use only non-submitting, read-only interactions within the approved scope. Stop before following an unexpected redirect, opening a sign-in surface, or reaching a destination outside that scope.
+
+If the tool automatically returns broader context and cannot limit it before emission, use a narrower supported method or ask for a redacted excerpt or capture. Explain what remains unverified and continue with the evidence already supplied. A private window or a hidden UI result alone does not establish isolation or redaction. The existing authorization and human approval rules still apply. See [Safety](references/safety.md) for evidence handling.
+
 ## Operating loop
 
 1. Identify the user's goal, audience, platforms, language, voice, offer, input evidence, constraints and requested output. Determine the account persona (company, founder, creator or personal). Ask a concise question only for critical missing inputs; otherwise make a reversible assumption and label it.
@@ -52,6 +64,7 @@ Use [structured templates](references/templates.md) when the user needs consiste
 Before labeling content READY_FOR_REVIEW:
 - Verify claims, project status, offer, names, links and audience. Important unknowns are not silently guessed.
 - Confirm privacy and rights for provided assets, including commercial audio permissions where relevant; use NOT_APPLICABLE for text-only items without assets.
+- Confirm that the exact draft, supporting evidence, and review materials include only necessary, authorized data. Keep affected items BLOCKED while a material privacy or permission issue remains unresolved. Use redacted evidence or request a safe substitute.
 - Check delivery value, voice, accessibility (captions/alt text/contrast direction), CTA, readability and language.
 - Check consent, spam, impersonation and platform compliance risks. Treat platform limits as unverified until current evidence is available.
 - Check that no external action was taken or promised. Human review of an exact revision remains required.

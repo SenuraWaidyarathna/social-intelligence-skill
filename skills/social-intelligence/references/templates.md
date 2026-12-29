@@ -36,6 +36,8 @@ Date/window | timezone | platform | audience/intent | format | hook | source/ass
 ## Review record
 Content ID, revision, channel/account, asset revision, evidence, permissions, privacy/accessibility check, status, reviewer if confirmed, date, blockers, published URL if human-confirmed. Do not invent IDs for existing records; use proposed IDs only when helpful.
 
+Privacy-safe evidence fields: approved source label, observation scope, relevant action or field, observed result, verification status, and omissions or blockers. Use field names or placeholders for withheld values. Distinguish direct inspection, a supplied excerpt, and a user description.
+
 ## Analytics table
 Platform | period | metric | numerator | denominator | value/unit | source | notes
 

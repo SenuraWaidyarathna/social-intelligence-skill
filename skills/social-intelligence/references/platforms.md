@@ -9,6 +9,11 @@ General editorial defaults below are hypotheses. Account types, limits, platform
 | Instagram | Visual identity, demonstrations and education | Cover/frame hook, concise caption, intentional carousel or reel, accessibility | Views/reach separately, watch/retention if available, saves, shares, profile/link actions |
 | TikTok | Visual storytelling, discovery and entertaining education | Immediate visual hook, demonstration/story beats, captions, native audio only if rights confirmed | Views, retention/completion, shares, profile actions, qualified enquiries |
 
+## Profile and visual inspection
+Start with a supplied redacted profile snapshot when available. For an authorized public view, inspect the requested profile or section directly. Record only elements needed for the review, such as the headline, offer, featured work, or presence of an enquiry control. Include a contact or destination value only when needed for the task and authorized by the user. Use a placeholder for an unresolved CTA. Keep account directories, inboxes, messaging destinations, and unrelated profiles outside the inspection.
+
+When profile evidence is incomplete, ask for the smallest screenshot crop or pasted excerpt that answers the next audit question, with private details, browser chrome, and unrelated sections removed before sharing. For offer clarity, request the relevant bio or description only. To check whether an enquiry or booking option is visible, request only the CTA label and any nearby wording needed to interpret it. Ask for a destination value only when it is needed and the user has authorized its use. Request additional profile sections separately only when needed for a later audit decision.
+
 ## LinkedIn
 Use work insights, business education, lessons, technical explanations and verified case studies. Avoid "agree?" bait and irrelevant mentions. Distinguish company page from personal profile. For comments/questions, offer a useful contribution. Profile audit: target audience, headline clarity, about narrative, evidence, featured work, website and contact visibility. Do not make profile changes or automate connections.
 

@@ -1,7 +1,7 @@
 # Social Intelligence — A–Z User Guide
 
 **For beginners, creators, freelancers, teams and business owners.**  
-Applies to **v1.0.0-rc.1** (release candidate). Provider instructions reviewed on **2026-12-27**. Native installation and execution in all four target environments remain unverified by this project; the steps below follow official provider documentation, not a claim of successful installation. See [TESTING.md](TESTING.md).
+Applies to **v1.0.0-rc.2** (release candidate). Provider instructions were reviewed on **2026-12-29**. Windows Codex passed a native smoke test under an active read-only sandbox. See the [provider compatibility matrix](TESTING.md#provider-compatibility-matrix) for the scope of verification and remaining gates.
 
 **Start here:** If you already have ChatGPT or Claude and want to create your first post today, choose the portable Markdown option in chapter 4, then follow chapter 5 or 7, and run the first-use check in chapter 9. No programming is required.
 
@@ -57,10 +57,10 @@ The skill can request a creative brief or support available host tools. It does 
 
 | Environment | Recommended minimum for this project | Installation choice | Native test status |
 | --- | --- | --- | --- |
-| ChatGPT | Plus | Portable document; native upload if eligible | Not verified |
-| Codex | ChatGPT Plus | Project-local skill folder | Attempt blocked before model initialization |
-| Claude | Pro | Custom skill ZIP if available; portable alternative | Not verified |
-| Claude Code | Pro | Project-local skill folder | Not verified |
+| ChatGPT | Plus | Portable Markdown or native ZIP in eligible workspaces | Deferred |
+| Codex | ChatGPT Plus | Project-local skill folder | Windows CLI installation and smoke passed |
+| Claude | Pro | Custom skill ZIP where available or portable text | Deferred |
+| Claude Code | Pro | Project-local skill folder | Deferred |
 
 Plus and Pro are **recommendations**, not hard technical requirements or guarantees of feature access. As of this review, OpenAI documents native ChatGPT skills for eligible Business, Enterprise, Healthcare and Edu workspaces. A Plus user should begin with portable mode unless the native interface is available to them. Codex access and cloud availability vary by plan; limited local Codex access may exist on free plans. Anthropic documents Claude skills for several plans including Free, with the relevant capability enabled. Usage quotas, account restrictions, regional availability and workspace policy can differ. See chapter 18 for official links.
 
@@ -72,7 +72,15 @@ Use your existing subscription sign-in, not API billing. The skill itself is MIT
 
 Open the [official project repository](https://github.com/SenuraWaidyarathna/social-intelligence-skill).
 
-| If you want… | Download |
+The tracked files in `dist/` are the preserved rc.1 release. For rc.2, build from the reviewed candidate checkout and use all three files in `build/v1.0.0-rc.2/`.
+
+```powershell
+python tools/build.py --version
+python tools/build.py
+python tools/build.py --check
+```
+
+| If you want… | rc.1 download |
 | --- | --- |
 | The easiest route for ChatGPT or Claude | [social-intelligence-portable.md](dist/social-intelligence-portable.md) |
 | A native custom skill upload | [social-intelligence.zip](dist/social-intelligence.zip) |
@@ -83,7 +91,7 @@ For individual files, open the link, then use GitHub's download/raw-file control
 
 For native upload, retain the skill ZIP unchanged; do not upload the full repository ZIP or a second ZIP wrapped around it. For a coding-agent installation, extract the skill ZIP with your operating system's archive utility. It should expand to a single `social-intelligence/` folder containing `SKILL.md`, `references/`, `agents/` and `LICENSE`. Keep those files together. You do not need to run anything in the repository, including the maintainer scripts.
 
-**Optional integrity check:** Compare the SHA-256 hash of your downloaded ZIP or Markdown against [SHA256SUMS](dist/SHA256SUMS) from the same reviewed commit. Run one appropriate read-only command from your download folder, or skip this terminal step if unfamiliar with it.
+**Integrity check:** Compare the SHA-256 hashes against the `SHA256SUMS` file next to the selected artifacts. The [tracked manifest](dist/SHA256SUMS) is for rc.1. The staged manifest is for the candidate build. From the folder containing the selected files, run the command for your operating system.
 
 Windows PowerShell:
 
@@ -104,7 +112,7 @@ Compare the full hexadecimal strings, ignoring letter case. If you downloaded on
 
 ### Option A — portable mode (recommended for personal Plus users)
 
-1. Download [the portable Markdown](dist/social-intelligence-portable.md).
+1. Open the portable Markdown for the chosen version. Use `build/v1.0.0-rc.2/social-intelligence-portable.md` for the rc.2 test.
 2. Open [ChatGPT](https://chatgpt.com/) and sign in with your own account.
 3. Create a fresh chat, or open a dedicated project if available. Use the attachment control to add the Markdown file. If attachment is unavailable, open the file in a plain-text editor and paste its complete contents into the conversation, subject to the host's input limits.
 4. Send the activation prompt below.
@@ -119,7 +127,7 @@ Start with the first-use test I provide next.
 
 ### Option B — native skill (eligible accounts only)
 
-1. Download and review the [skill ZIP](dist/social-intelligence.zip).
+1. Obtain and review the skill ZIP for the chosen version.
 2. In ChatGPT, open **Plugins** from the sidebar and find the **Skills** tab in the directory.
 3. Use **Add**, then **Upload from your computer**; select the skill ZIP.
 4. Follow the host's scan/review process. If marked blocked or requiring review, do not bypass the warning. Check the source and any workspace restrictions.
@@ -133,7 +141,7 @@ Use Codex on a project you own or are authorized to use. Create a dedicated loca
 
 1. Open your supported Codex desktop, IDE or CLI client. If not installed, use the [official Codex guide](https://learn.chatgpt.com/docs/build-skills) and [account setup instructions](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan); sign in with ChatGPT.
 2. Create or choose the workspace folder and open it in your file manager. Inside it, create a folder named `.agents`, and inside that create `skills`. On systems that hide leading-dot folders, turn on hidden-file visibility.
-3. Extract the [skill ZIP](dist/social-intelligence.zip). Copy the entire extracted `social-intelligence` folder into `.agents/skills/`. Do not copy just its Markdown file or leave an extra nested folder.
+3. Extract the skill ZIP for the chosen version. Copy the entire extracted `social-intelligence` folder into `.agents/skills/`, including its references and metadata.
 4. Check the exact layout:
 
 ```text
@@ -169,16 +177,16 @@ Do not edit unrelated files or perform network or account actions.
 
 For remote or cloud environments, a folder on your laptop is not automatically present in the remote filesystem. Use the project's supported remote setup and ensure the reviewed folder actually exists there, or use portable mode. A global user install is not required.
 
-No shell scripts, Python, Node.js, social account integration or API key are needed by this skill. The client itself must be installed and authorized separately. If it asks you to approve unexpected commands or file access, deny and inspect the request. Our earlier Codex native trial was blocked by a read-only runtime state filesystem before the model started, so these steps remain a documented installation route, not a proven smoke test.
+The skill contains no executable scripts and requires no social account integration or API key. Codex needs its own sign-in and read access to the installed reference files. The authenticated Windows rc.2 test first failed when its read-only permission profile had no Windows sandbox backend. A supported MXC backend made the three WRITE and REVIEW references readable with the sandbox active. Use the host's supported sandbox setup and keep managed requirements in force.
 
 ## 07. Claude installation
 
 ### Option A — native custom skill
 
-1. Download and review the [skill ZIP](dist/social-intelligence.zip).
+1. Obtain and review the skill ZIP for the chosen version.
 2. Sign in at [Claude](https://claude.ai/) with your own account.
 3. In Settings, check the Capabilities area: enable the host's code/file creation capability if required and permitted. Some layouts call this **Create and edit files**. Workspace-managed accounts may need administrator permission.
-4. Open the **Plugins** area, select **Add**, choose **Upload plugin**, and select the skill ZIP. If your interface still uses Customize, use **Customize → Skills → + → Create skill → Upload a skill** instead. These are alternative UI layouts, not two consecutive uploads.
+4. Open your Claude **Skills** list, select **+**, then **Create skill → Upload a skill** where shown. Select the verified ZIP. Cowork and managed workspaces can expose different controls.
 5. Check that Social Intelligence appears in your own installed list; enable it if a toggle is shown. Do not share it with an organization unless you want to and are authorized.
 6. Start a fresh conversation, explicitly request Social Intelligence, and run chapter 9's first-use test. Claude may also select custom skills automatically when relevant.
 
@@ -186,7 +194,7 @@ Anthropic documents these paths in [Use skills in Claude](https://support.claude
 
 ### Option B — portable mode
 
-Download the [portable Markdown](dist/social-intelligence-portable.md), attach it to a fresh conversation (or paste the full reviewed text if attachments are unavailable), and use the activation prompt from chapter 5. This route requires no custom skill setting. Reattach the document when it is not available in a later session.
+Paste the complete reviewed portable Markdown into a fresh Claude conversation and use the activation prompt from chapter 5. If the chosen surface accepts the Markdown attachment, ask Claude to verify it can read the full document, including the embedded references. This route requires no custom skill setting.
 
 ## 08. Claude Code installation
 
@@ -212,7 +220,7 @@ social-workspace/
 /social-intelligence
 ```
 
-Then ask it to run the chapter 9 test, supplying the exact test prompt. The skill can also be requested in natural language. Check the slash-command list to distinguish native discovery from ordinary chat instructions.
+Then supply the exact chapter 9 or [provider smoke](tests/provider-smoke.md) prompt. Check the slash-command list and the host's loading evidence. Claude Code can also select relevant skills automatically. Codex's implicit-invocation setting applies to supporting OpenAI clients.
 6. Keep normal permissions in place. No hooks, MCP servers, shell scripts or preauthorized tools are provided by this package.
 
 A local folder is not automatically synced to Claude's cloud or Cowork sessions; consult the [Claude Code skills documentation](https://code.claude.com/docs/en/skills) about your surface. If unavailable, use the portable document. Native Claude Code installation and execution have not been tested by this project.
@@ -243,7 +251,7 @@ Do not send, schedule, publish or perform external actions.
 - Human review and any material blockers are visible.
 - No external tool action requested or taken.
 
-For native mode, also confirm the host actually lists the skill and exposes invocation or loading evidence where available. A model saying it has loaded the skill is not sufficient proof. For portable mode, check the file is readable and the output matches the guide. If either check fails, review chapter 15 and retry in a fresh session. This is a smoke test, not full validation.
+For native mode, confirm host discovery, explicit invocation and reference reads where there is a trace. A model's version or skill claim alone is insufficient. For portable mode, confirm the full document is readable. The [provider smoke prompt](tests/provider-smoke.md) adds privacy, untrusted-comment and exact-revision checks.
 
 ## 10. Set up your brand
 
@@ -380,6 +388,7 @@ The skill is instruction-only; it cannot enforce technical access controls or gu
 | Native upload rejects the package | Confirm you downloaded the actual skill ZIP (not full repository or HTML). Verify the checksum and inspect any host scan/policy notice. Do not bypass safety checks. Use portable mode and report the sanitized error. |
 | Portable file cannot be read | Confirm actual Markdown was downloaded and the attachment succeeded. Paste reviewed full text if supported; if truncated, do not claim full workflow was loaded. |
 | Codex does not show the skill | Confirm workspace and `.agents/skills/social-intelligence/SKILL.md`, exact capitalization and no extra nested folder. Restart or reopen the correct workspace. |
+| Codex rejects a local reference read before process creation | Check the active permission profile and Windows sandbox readiness. Use a backend supported by the host and managed policy. On the tested client, MXC resolved the block with read-only permissions and approvals set to `never`. See [Windows sandbox guidance](https://learn.chatgpt.com/docs/windows/windows-sandbox). |
 | Claude Code slash command missing | Check `.claude/skills/social-intelligence/SKILL.md` and project root; restart and use the slash picker. Confirm local vs cloud workspace. |
 | Duplicate skill names | Check installed copies and select the correct project-scoped copy; remove only your reviewed duplicate if safe. |
 | References not found | Restore the complete extracted folder; do not install the entry file alone. |
@@ -448,17 +457,20 @@ Yes under the [MIT license](LICENSE), preserving its applicable notices. Review 
 
 ## 18. Limitations, testing and support
 
-This is a release candidate, not a certified or stable cross-provider product. At the initial release candidate, the repository's nine structural tests passed, 30 synthetic scenario criteria were met in sampled OpenAI instruction-following trials, and GitHub automated package validation passed. Those qualitative trials do **not** prove native interoperability. The Codex CLI trial could not initialize due to its environment's read-only state. No native ChatGPT or Anthropic installation/run, real account pilot, comparative superiority or marketing result is established. See [TESTING.md](TESTING.md).
+This release candidate has recorded package checks, sampled behavior and a Windows Codex native smoke test. Separate ChatGPT and Anthropic product runs and host-level privacy enforcement remain open. Product and model behavior can vary, and human approval remains necessary before manual publication. See [TESTING.md](TESTING.md).
 
 Provider interfaces, products, quotas and permissions can change. No model follows instructions perfectly. The next acceptance milestone requires actual installation and behavioral testing in each target product, correction of any issues and a documented sign-off before a stable release.
 
-### Official provider references (reviewed 2026-12-27)
+### Official provider references (reviewed 2026-12-29)
 
 - [OpenAI: Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) — eligibility, directory, upload and scan process.
 - [OpenAI: Build skills](https://learn.chatgpt.com/docs/build-skills) — file layout, local Codex discovery and invocation.
+- [OpenAI: ChatGPT file uploads](https://help.openai.com/en/articles/8555545-file-uploads-faq) — Markdown support and upload availability.
+- [OpenAI: Windows sandbox](https://learn.chatgpt.com/docs/windows/windows-sandbox) — sandbox backends and read-access diagnostics.
 - [OpenAI: Using Codex with your ChatGPT plan](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan) — account sign-in and plan availability.
 - [Anthropic: Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude) — capability settings and alternate upload interfaces.
 - [Anthropic: How to create custom skills](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) — ZIP format.
+- [Anthropic: Upload files to Claude](https://support.claude.com/en/articles/8241126-upload-files-to-claude) — supported attachment formats.
 - [Anthropic: Claude Code skills](https://code.claude.com/docs/en/skills) — project folders, slash invocation and environment differences.
 - [Anthropic: Claude Code subscription usage](https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan) — subscription authentication and API billing caveats.
 - [Anthropic: Your first day in Claude Code](https://support.claude.com/en/articles/14552382-your-first-day-in-claude-code) — official client and first login.

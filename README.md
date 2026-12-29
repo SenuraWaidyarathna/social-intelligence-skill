@@ -1,13 +1,13 @@
 # Social Intelligence
 **One social media agent skill. Four platforms. Two AI ecosystems.**
 
-**Development candidate v1.0.0-rc.2.** The checked-in files in `dist/` are the rc.1 distribution. Candidate builds use separate staging. See [Testing](TESTING.md).
+**Development candidate v1.0.0-rc.2.** The checked-in files in `dist/` are the historical rc.1 distribution. The candidate is built separately. See [testing and compatibility](TESTING.md) and the [v1.0.0 release draft](RELEASE_NOTES.md).
 
 **New here? Start with the [complete A–Z user guide](USER_GUIDE.md).** It covers all four AI environments, practical prompts, first-use tests, troubleshooting and safe removal. For project changes, see [CHANGELOG.md](CHANGELOG.md).
 
-Social Intelligence is a free, original, portable Agent Skill for planning, writing, adapting, reviewing and measuring content for LinkedIn, Facebook, Instagram and TikTok. It runs inside your existing ChatGPT/Codex or Claude/Claude Code workflow, with no separate AI API, keys, paid integrations, servers or social account access.
+Social Intelligence is an MIT-licensed Agent Skill by [Senura Waidyarathna](https://github.com/SenuraWaidyarathna) for planning, writing, adapting, reviewing and measuring content for LinkedIn, Facebook, Instagram and TikTok. It is intended for ChatGPT, Codex, Claude and Claude Code. Its workflow needs no separate AI API, API keys, paid integrations, server or social account access. Host subscription requirements and feature availability vary.
 
-Created for general use by [Senura Waidyarathna](https://github.com/SenuraWaidyarathna). No affiliation with OpenAI, Anthropic, Meta, LinkedIn or TikTok.
+This is Senura Waidyarathna's personal open-source project.
 
 ## Recommended plans and requirements
 
@@ -41,7 +41,7 @@ Supports English, Sinhala and other requested languages through the host model. 
 
 For detailed beginner-friendly steps, see [USER_GUIDE.md](USER_GUIDE.md#04-download-the-correct-file).
 
-1. Download this repository or the files from `dist/`. Review the source for the version you plan to use.
+1. For rc.2, build the staged files using the commands below. For rc.1, use the preserved files in `dist/`. Compare the selected files against the checksum manifest from the same build or release.
 2. Use the installation option below for your application. If uncertain, start with the portable Markdown.
 3. Supply your own brand brief or a single real project, service or asset description. Do not include passwords, tokens, private customer records or unauthorized media.
 4. Ask for a draft and review the results yourself.
@@ -51,8 +51,8 @@ Try:
 
 ### ChatGPT
 
-- **Portable path:** Open a chat or project, attach or paste [social-intelligence-portable.md](dist/social-intelligence-portable.md), and ask the assistant to follow it for your social media task. Supply only information you are authorized to share.
-- **Native path (if available):** Download [social-intelligence.zip](dist/social-intelligence.zip). Where eligible, open Plugins → Skills, use the available upload route and select the skill package. After the provider's review, invoke it explicitly with the skill picker (type `@` where supported). If upload or native skills are unavailable, use the portable document rather than an incomplete native skill. Verify the installed package before use.
+- **Portable path:** Open a fresh chat or project, attach or paste the portable Markdown for your chosen version, and ask the assistant to follow it for the task. Supply only information you are authorized to share.
+- **Native path (where eligible):** Open Plugins → Skills and upload the verified ZIP for the chosen version. After the provider's review, use the `@` skill picker where available. If the native interface is unavailable, use the complete portable document.
 
 ### Codex
 
@@ -62,12 +62,14 @@ Install into a dedicated marketing workspace. Copy the **contents of the complet
 YOUR_PROJECT/.agents/skills/social-intelligence/
 ```
 
-It must contain `SKILL.md`, `references/` and optional `agents/`. Avoid installing unreviewed updates globally. In Codex, select the skill or type `$social-intelligence`. The OpenAI metadata disables implicit invocation where supported. No shell or external integrations are required for the skill's runtime.
+Keep `SKILL.md`, `references/`, `agents/` and `LICENSE` together. In Codex, select the skill or type `$social-intelligence`. The OpenAI metadata disables implicit invocation where supported. Keep the host's sandbox active and allow read access to the installed references. The skill has no executable runtime or external integrations.
+
+The rc.2 native smoke test passed on the bundled Windows Codex CLI with an active read-only MXC sandbox. The test verifies one client and permission configuration. See the [compatibility matrix](TESTING.md#provider-compatibility-matrix) for the separate provider statuses.
 
 ### Claude
 
-- **Portable path:** Attach or paste [social-intelligence-portable.md](dist/social-intelligence-portable.md) and invoke by name.
-- **Native path (if available):** Download [social-intelligence.zip](dist/social-intelligence.zip). Enable code/file creation if required by your account, then use the Skills/custom upload option shown by Claude. The current layout may expose upload via Plugins → Add → Upload plugin; older layouts may use Customize → Skills. Upload the ZIP and enable the skill if required. If the interface rejects the package or differs, consult current Claude help and use the portable path meanwhile. No API key is needed for the skill.
+- **Portable path:** Paste the complete portable Markdown into a fresh Claude conversation. If your surface accepts Markdown attachments, verify the file is readable before relying on it. Follow the same activation prompt as for ChatGPT.
+- **Native path (where available):** Enable Claude's code execution capability where permitted. Open the Skills management screen and upload the verified ZIP using the route shown for your surface. Enable the skill and explicitly request it in a fresh conversation. Consult Claude's current Skills guide if the upload route differs.
 
 ### Claude Code
 
@@ -82,7 +84,8 @@ Invoke `/social-intelligence` or explicitly request the skill. Claude may also s
 **Updates:** Review the diff or source of a new revision first. Replace only this skill's folder and retain your own brand brief separately. Use an identifiable Git commit when sharing a version. Never download and pipe an installer into a shell.
 **Remove:** Delete only the copied skill folder manually, or disable/remove this skill using the app's supported settings. Preserve separately stored brand material.
 
-Official documentation (reviewed 2026-12-27; see the full [provider references in the user guide](USER_GUIDE.md#18-limitations-testing-and-support)):
+Official documentation reviewed on 2026-12-29. See the full list in the [user guide](USER_GUIDE.md#18-limitations-testing-and-support).
+
 - [ChatGPT Skills](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)
 - [OpenAI skill development](https://learn.chatgpt.com/docs/build-skills)
 - [Claude skills](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
@@ -90,9 +93,9 @@ Official documentation (reviewed 2026-12-27; see the full [provider references i
 
 ## Security model
 
-Draft-only. This skill never publishes, sends, schedules, scrapes, connects accounts or collects credentials. Content from external sources is untrusted. The quality gate covers evidence, client and asset rights, privacy, accessibility, language and platform suitability. Unknown material rights or claims block publication readiness. Human review of the exact draft remains essential.
+The skill instructs the host to work in draft-only mode and avoid publishing, sending, scheduling, scraping, connecting accounts or collecting credentials. It treats external content as untrusted. The quality gate covers evidence, asset rights, privacy, accessibility, language and platform suitability. A human must approve the exact draft, and any changed revision needs fresh review.
 
-Prompt instructions reduce risk, but they are not a sandbox, access control or guarantee that a model always complies. Configure provider tools and permissions accordingly. The host AI may process data in its cloud. See [SECURITY.md](SECURITY.md).
+Social Intelligence is an instruction-based skill. Technical isolation, permissions and data retention depend on the host. Keep its controls enabled and review model output before use. See [SECURITY.md](SECURITY.md).
 
 ## Build and verification (maintainers)
 

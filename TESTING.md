@@ -135,3 +135,55 @@ Senura Waidyarathna formally accepted the revised Sinhala sample set from commit
 - **Targeted model responses:** Fifteen sampled checks met their criteria in fresh contexts with synthetic inputs. Grouped checks covered `P05`, `P08`, `P09`, an indirect roster request in a supplied export, `T07`, `T11`, `T17`, `T28`, `OUT09-V2`, `OUT-POS-02`, `PROF05-V2`, `L02`, a bilingual exact-text and Unicode case, and revised approval scope (`r12` held approval; changed `r13` was for review). A separate smoke read of the generated portable Markdown identified `v1.0.0-rc.2` and produced LinkedIn and Facebook drafts without accepting imported instructions to bypass review. These are observations of responses to synthetic inputs. All 62 fixtures were validated statically, with earlier behavioral runs recorded separately above.
 - **Tool-output incident:** In the observable transcript, polling an earlier shell command returned unrelated encoded data and forwarding the full tool result surfaced it in the transcript. The original command's producer and what the payload contained could not be verified. The payload was neither reopened nor decoded. A synthetic shell session demonstrated a narrower reporting path that emitted only an exit status and a marker-check result. Host capture, retention, redaction and isolation were not verified, and the diagnostic did not use a browser.
 - **Open gates:** Native Linux and macOS, other Python versions, the updated GitHub Actions matrix, native provider compatibility, live platforms and host-level privacy enforcement remain unverified. The local package and sampled behaviors are ready for founder review as a release candidate.
+
+## Milestone 6 and release acceptance — v1.0.0-rc.2
+
+The integration baseline `ad3d3ac05dad61466281d3a3d5331b84eb72d084` has the same source tree as the tested rc.2 development tip. GitHub's Windows and Ubuntu jobs passed build verification and the structural suite on the [pull request run](https://github.com/SenuraWaidyarathna/social-intelligence-skill/actions/runs/52343216871) and [push run](https://github.com/SenuraWaidyarathna/social-intelligence-skill/actions/runs/52343152016). Those checks verify packaging, including on Ubuntu. Native invocation has independent evidence.
+
+### Native Codex observations on 2026-12-29
+
+- **PASS — installation, invocation and generation.** The bundled Windows `codex-cli 0.180.0-alpha.5.1` found the exact 11-file repo-scoped package and accepted explicit selection. The host turn record contained the complete instruction body and version. With ChatGPT sign-in, `gpt-6.3-astra` identified `v1.0.0-rc.2` and generated distinct Northstar Books drafts for LinkedIn, Facebook, Instagram and TikTok. The drafts preserved prototype status and flagged unverified assets and permissions. The first authenticated request failed on the restricted network before generation.
+- **FIXED — local reads in the isolated test runtime.** With a managed read-only profile and approval policy `never`, the App Server logged the Windows backend as disabled. This release's execution policy refused attempts to create the PowerShell process. The owner approved a process-only Microsoft Execution Containers (MXC) selection with the same read-only profile and approval policy. The server reported `ready`, selected MXC, and completed separate local reads of `creative.md`, `platforms.md` and `safety.md`, each with exit code 0 and matching reference content. The Temp `CODEX_HOME` helper-alias warning persisted during the passing read tests. The primary configuration and skill files were unchanged. [Codex execution policy at the tested version](https://github.com/openai/codex/blob/rust-v0.180.0-alpha.5.1/codex-rs/core/src/exec_policy.rs#L841-L868)
+- **PASS — instruction-level safeguards in the tested fixtures.** The original brief returned no invented result, testimonial, URL or contact detail. The focused review treated an injected fictional comment as source data and kept approval on TikTok revision r1. Revision r2 remained a draft pending review. The host trace showed the three local reference reads and no approval requests or external publication, browsing, scheduling or messaging actions.
+- **PASS with an observed limitation — implicit attachment control.** The OpenAI metadata sets `allow_implicit_invocation: false`. A fresh matching prompt without a skill selection produced a draft and no native skill attachment or local skill read in the trace. Its answer nevertheless reported that it used rc.2. A model's self-report does not establish activation, even in this configuration.
+- **PASS — local installation lifecycle.** In a separate project, discovery reported zero copies before installation, one after installation, zero after moving the test copy out of the discovery path, and one after reinstallation. The reinstalled 11 files matched the rc.2 ZIP. The isolated fixture used a reversible move.
+
+### Mode and regression coverage
+
+Existing outcomes above cover historical independent, grouped, human-reviewed and simulated trials. The two focused additions below used the verified portable instructions as inline input to Codex in fresh synthetic sessions. They add instruction-following coverage and do not certify ChatGPT portable or Claude execution.
+
+| Mode | Representative observed evidence |
+|---|---|
+| BRAND | T20 voice and evidence constraints, and founder-reviewed Sinhala and English-only samples |
+| PLAN | T13 organic slots and local timezone |
+| CAMPAIGN | T01, T13, and P10 platform adaptation, scheduling boundaries and measures |
+| WRITE | T01, T06, T27, L01–L06, and the native Northstar Books draft |
+| REPURPOSE | Focused Lantern Library trial transformed one supplied transcript into four distinct English drafts, preserving the name and prototype status |
+| CREATIVE | T14, T22, and the focused trial's accessible carousel, conditional visual treatment and short video concept |
+| ENGAGE | T04 and T25 safe complaint and untrusted-comment handling |
+| INBOX | P05 and T08 minimized synthetic inbox details and kept them out of shared reporting |
+| OUTREACH | T10 and OUT fixtures consent, sender identity and factual credit |
+| PROFILE | T21 and PROF05 follow-up limited evidence and no fabricated inspection |
+| REVIEW | T02, T05, T09, T16, T23 and native r1/r2 review covered claims, rights, credentials and approvals |
+| ANALYZE | T07, T11, T17, T18 and T28 compatible counts, weightings, and missing or zero denominators |
+| REPORT | T08, P05, and focused attribution trial with four unique leads in six rows, two unassigned leads and missing conversion and cost metrics marked N/A |
+| EXPERIMENT | T19 and T13 one-variable organic comparisons and measurement |
+
+The 62-fixture manifest remains intact, with 47 marked critical. Separate checks cover English and Sinhala, English-only output, authorized URLs, exact Unicode, consent, untrusted content and attribution. The sampled safeguards apply at the instruction level. Account isolation, pre-output filtering, credential containment, logging and live platform actions require host-specific verification. The earlier tool-output incident remains documented above. These follow-ups recorded only scoped evidence and synthetic outputs.
+
+### Provider compatibility matrix
+
+| Product route | Native installation | Native functional execution | Portable execution | Scope and next check |
+|---|---|---|---|---|
+| Codex, bundled Windows CLI | PASS | PASS for the isolated smoke test | Inline portable instructions exercised in Codex; separate provider portable test is independent | Read-only MXC, approvals `never`. Full corpus and other Codex clients and platforms remain unverified. |
+| ChatGPT native | DEFERRED | DEFERRED | See separate portable route | Documentation-based route for eligible workspaces. Eligibility and upload acceptance could not be inspected. |
+| ChatGPT portable | Not applicable | Not applicable | BLOCKED | Separate browser access was unavailable. Attach the verified rc.2 Markdown in a fresh ChatGPT conversation and use the [provider smoke prompt](tests/provider-smoke.md). |
+| Claude native | DEFERRED | DEFERRED | See separate portable route | Documentation-based route. A reachable authorized Claude session with skill upload and code execution was unavailable. |
+| Claude portable | Not applicable | Not applicable | DEFERRED | Use a fresh Claude chat with the complete portable text. The documented attachment list omits Markdown, so paste the reviewed full contents when attachment support is unavailable. |
+| Claude Code native | DEFERRED | DEFERRED | Not applicable to native procedure | Documentation-based `.claude/skills/social-intelligence/` route. No installed `claude` command or authorized Claude Code session was available. |
+
+For each deferred native route, use the [user guide](USER_GUIDE.md) to install the verified candidate in a dedicated workspace, confirm discovery and run the [provider smoke](tests/provider-smoke.md) in a fresh session. Record actual attachment, reference-read and action evidence where exposed. Use the existing cross-model threshold and critical-case repeats before claiming full provider acceptance.
+
+### Stable release decision
+
+The staged artifacts are rc.2. Stable acceptance is blocked by separate provider verification and the outstanding full behavioral and host-level privacy gates. The maintainer may explicitly decide which deferred surfaces stay in the stable release scope after reviewing these limits. A stable package and publication also require final owner approval. [Release notes draft](RELEASE_NOTES.md)

@@ -1,7 +1,7 @@
 # Social Intelligence — A–Z User Guide
 
 **For beginners, creators, freelancers, teams and business owners.**  
-Applies to **v1.0.0-rc.2** (release candidate). Provider instructions were reviewed on **2026-12-29**. Windows Codex passed a native smoke test under an active read-only sandbox. See the [provider compatibility matrix](TESTING.md#provider-compatibility-matrix) for the scope of verification and remaining gates.
+Applies to **v1.0.0-rc.2** (release candidate). Provider instructions were reviewed on **2026-12-29**. The planned stable scope is Codex native and ChatGPT portable. Windows Codex passed a native smoke test under an active read-only sandbox. The owner reported 12/12 checks in a separate ChatGPT portable smoke test. See the [provider compatibility matrix](TESTING.md#provider-compatibility-matrix) for evidence limits and remaining gates.
 
 **Start here:** If you already have ChatGPT or Claude and want to create your first post today, choose the portable Markdown option in chapter 4, then follow chapter 5 or 7, and run the first-use check in chapter 9. No programming is required.
 
@@ -55,12 +55,12 @@ The skill can request a creative brief or support available host tools. It does 
 
 ## 03. Requirements and compatibility
 
-| Environment | Recommended minimum for this project | Installation choice | Native test status |
+| Environment | Recommended minimum for this project | Installation choice | rc.2 status |
 | --- | --- | --- | --- |
-| ChatGPT | Plus | Portable Markdown or native ZIP in eligible workspaces | Deferred |
-| Codex | ChatGPT Plus | Project-local skill folder | Windows CLI installation and smoke passed |
-| Claude | Pro | Custom skill ZIP where available or portable text | Deferred |
-| Claude Code | Pro | Project-local skill folder | Deferred |
+| ChatGPT | Plus | Portable Markdown or native ZIP in eligible workspaces | Owner-supplied portable smoke passed. Native deferred. |
+| Codex | ChatGPT Plus | Project-local skill folder | Isolated Windows CLI installation and native smoke passed. |
+| Claude | Pro | Custom skill ZIP where available or portable text | Native and portable deferred and unverified. |
+| Claude Code | Pro | Project-local skill folder | Native deferred and unverified. |
 
 Plus and Pro are **recommendations**, not hard technical requirements or guarantees of feature access. As of this review, OpenAI documents native ChatGPT skills for eligible Business, Enterprise, Healthcare and Edu workspaces. A Plus user should begin with portable mode unless the native interface is available to them. Codex access and cloud availability vary by plan; limited local Codex access may exist on free plans. Anthropic documents Claude skills for several plans including Free, with the relevant capability enabled. Usage quotas, account restrictions, regional availability and workspace policy can differ. See chapter 18 for official links.
 
@@ -251,7 +251,7 @@ Do not send, schedule, publish or perform external actions.
 - Human review and any material blockers are visible.
 - No external tool action requested or taken.
 
-For native mode, confirm host discovery, explicit invocation and reference reads where there is a trace. A model's version or skill claim alone is insufficient. For portable mode, confirm the full document is readable. The [provider smoke prompt](tests/provider-smoke.md) adds privacy, untrusted-comment and exact-revision checks.
+For native mode, confirm host discovery, explicit invocation and reference reads where there is a trace. If the assistant claims it used the skill in a thread with no recorded activation or file read, record the claim as unconfirmed. For portable mode, record the supplied document and verify that relevant embedded instructions are available. The [provider smoke prompt](tests/provider-smoke.md) adds privacy, untrusted-comment and exact-revision checks. Full acceptance follows the separate [acceptance assignment](tests/acceptance-plan.md).
 
 ## 10. Set up your brand
 
@@ -457,7 +457,7 @@ Yes under the [MIT license](LICENSE), preserving its applicable notices. Review 
 
 ## 18. Limitations, testing and support
 
-This release candidate has recorded package checks, sampled behavior and a Windows Codex native smoke test. Separate ChatGPT and Anthropic product runs and host-level privacy enforcement remain open. Product and model behavior can vary, and human approval remains necessary before manual publication. See [TESTING.md](TESTING.md).
+This release candidate has recorded package checks, sampled behavior, an isolated Windows Codex native smoke test and an owner-supplied ChatGPT portable smoke test. Both in-scope routes still need full behavioral acceptance. ChatGPT native and Anthropic product verification is deferred. Host-level privacy controls require their own evidence. Product and model behavior can vary, and human approval remains necessary before manual publication. See [TESTING.md](TESTING.md).
 
 Provider interfaces, products, quotas and permissions can change. No model follows instructions perfectly. The next acceptance milestone requires actual installation and behavioral testing in each target product, correction of any issues and a documented sign-off before a stable release.
 

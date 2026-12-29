@@ -7,10 +7,12 @@ All notable project changes are documented here. The project remains a release c
 ### Added
 - Beginner-friendly [A–Z user guide](USER_GUIDE.md), including portable and native paths, first-use checks, brand setup, prompts, example campaigns, troubleshooting, privacy, updates and removal.
 - Changelog and prominent documentation navigation.
+- Acceptance prompt decks and scorecard generation for the 62 original fixtures and 47 separate critical repeats. Two automated tests cover the deck structure and exact candidate artifact prerequisite.
 
 ### Clarified
 - Current provider eligibility, native and portable instructions, and the difference between package checks and actual product verification.
 - Release acceptance criteria and exact-version artifacts in [the release draft](RELEASE_NOTES.md).
+- Codex native and ChatGPT portable are the owner-approved stable scope. The other documented provider routes are deferred and unverified.
 
 ## [1.0.0-rc.2] — development candidate
 
@@ -23,7 +25,7 @@ All notable project changes are documented here. The project remains a release c
 ### Validation status
 - Ten structural tests and 62 behavioral fixtures, including 47 marked critical. Windows and Ubuntu CI verified the staged package and candidate checksums on the integration baseline.
 - Authenticated Windows Codex native smoke tests verified versioned attachment, four-platform output, read-only reference access with MXC, exact approval boundaries and the local skill installation lifecycle.
-- Separate ChatGPT and Anthropic product acceptance and host-level privacy checks remain open. See the [compatibility matrix](TESTING.md#provider-compatibility-matrix).
+- The owner reported 12/12 passed checks in a separate ChatGPT portable smoke. Full acceptance for Codex native and ChatGPT portable is pending. Host privacy enforcement remains a separate question. See the [compatibility matrix](TESTING.md#provider-compatibility-matrix).
 
 ## [1.0.0-rc.1] — 2026-12-27
 

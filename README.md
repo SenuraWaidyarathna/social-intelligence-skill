@@ -3,6 +3,8 @@
 
 **Development candidate v1.0.0-rc.2.** The checked-in files in `dist/` are the historical rc.1 distribution. The candidate is built separately. See [testing and compatibility](TESTING.md) and the [v1.0.0 release draft](RELEASE_NOTES.md).
 
+The owner approved Codex native and ChatGPT portable for the planned v1.0.0 release scope. Windows Codex passed an isolated native smoke test, and the owner reported 12/12 checks in a separate ChatGPT portable smoke test. Full acceptance is pending on both routes. Native ChatGPT and the Claude routes below are documented for future testing and remain unverified.
+
 **New here? Start with the [complete A–Z user guide](USER_GUIDE.md).** It covers all four AI environments, practical prompts, first-use tests, troubleshooting and safe removal. For project changes, see [CHANGELOG.md](CHANGELOG.md).
 
 Social Intelligence is an MIT-licensed Agent Skill by [Senura Waidyarathna](https://github.com/SenuraWaidyarathna) for planning, writing, adapting, reviewing and measuring content for LinkedIn, Facebook, Instagram and TikTok. It is intended for ChatGPT, Codex, Claude and Claude Code. Its workflow needs no separate AI API, API keys, paid integrations, server or social account access. Host subscription requirements and feature availability vary.
@@ -64,7 +66,7 @@ YOUR_PROJECT/.agents/skills/social-intelligence/
 
 Keep `SKILL.md`, `references/`, `agents/` and `LICENSE` together. In Codex, select the skill or type `$social-intelligence`. The OpenAI metadata disables implicit invocation where supported. Keep the host's sandbox active and allow read access to the installed references. The skill has no executable runtime or external integrations.
 
-The rc.2 native smoke test passed on the bundled Windows Codex CLI with an active read-only MXC sandbox. The test verifies one client and permission configuration. See the [compatibility matrix](TESTING.md#provider-compatibility-matrix) for the separate provider statuses.
+The rc.2 native smoke test passed on the bundled Windows Codex CLI with an active read-only MXC sandbox. The test verifies one client and permission configuration. Use the client selector and host evidence to confirm skill attachment and reference reads. A model can report that it used a skill even when no attachment or file read is recorded. See the [compatibility matrix](TESTING.md#provider-compatibility-matrix).
 
 ### Claude
 
@@ -109,6 +111,8 @@ python3 tools/build.py --check
 ```
 
 Candidate artifacts are generated from the canonical source in `skills/social-intelligence/` and staged under `build/<version>/`. The version is declared in the body of `SKILL.md`, so both the ZIP and portable Markdown identify it without additional provider metadata. The ZIP uses POSIX-relative ordering, fixed entry metadata and stored members. Git checks out the package sources as LF and preserves the shipped files in `dist/` byte-for-byte. The Windows and Linux workflow jobs each print the staged checksums for comparison. See [TESTING.md](TESTING.md) for observed results and model trial procedures.
+
+For full acceptance, run `python tools/prepare_acceptance.py` after the candidate build. It generates the [surface-specific prompt decks and scoring worksheet](tests/acceptance-plan.md) from the original fixtures and critical repeats.
 
 ## Repository layout
 
